@@ -2,7 +2,9 @@
 
 /**
  * @file
- * Adds the AI tools button (ai_ckeditor) to the Basic HTML editor. Safe to rerun.
+ * Adds the AI tools button (ai_ckeditor) to the Basic HTML editor.
+ *
+ * Safe to rerun.
  *
  * Tools: Generate, Modify with a prompt, Fix spelling, Summarize, Tone
  * (rewrite, using the "Tones" vocabulary) and Translate (site languages,
@@ -21,10 +23,16 @@ if (!Vocabulary::load('tones')) {
     'name' => 'Tones',
     'description' => 'Tones offered by the AI Tone (rewrite) tool in the editor.',
   ])->save();
-  foreach (['Friendly', 'Formal', 'Plain English', 'Concise'] as $weight => $name) {
-    Term::create(['vid' => 'tones', 'name' => $name, 'weight' => $weight])->save();
-  }
   echo "Created Tones vocabulary\n";
+}
+// The terms are content, not config, so a site installed from config/sync has
+// the vocabulary but no terms yet.
+$term_storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+foreach (['Friendly', 'Formal', 'Plain English', 'Concise'] as $weight => $name) {
+  if (!$term_storage->loadByProperties(['vid' => 'tones', 'name' => $name])) {
+    Term::create(['vid' => 'tones', 'name' => $name, 'weight' => $weight])->save();
+    echo "Added tone $name\n";
+  }
 }
 
 $model = 'ollama__llama3_2_latest';

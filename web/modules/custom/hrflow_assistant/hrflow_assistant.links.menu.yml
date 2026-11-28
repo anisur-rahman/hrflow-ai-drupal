@@ -1,0 +1,6 @@
+hrflow_assistant.page:
+  title: 'HR Assistant'
+  description: 'Ask questions about the HR policies'
+  route_name: hrflow_assistant.page
+  menu_name: main
+  weight: 0

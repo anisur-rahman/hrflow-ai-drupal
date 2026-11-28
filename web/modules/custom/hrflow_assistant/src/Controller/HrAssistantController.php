@@ -28,6 +28,9 @@ class HrAssistantController extends ControllerBase {
     protected AiProviderPluginManager $aiProvider,
   ) {}
 
+  /**
+   * {@inheritdoc}
+   */
   public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('hrflow_assistant.assistant'),
@@ -71,7 +74,8 @@ class HrAssistantController extends ControllerBase {
   /**
    * Answers one question as a stream of newline-delimited JSON events.
    *
-   * Request body: {"question": "...", "history": [{role, text}], "model": "..."}.
+   * Request body: {"question": "...", "history": [{role, text}],
+   * "model": "..."}.
    * Events: {"type":"text","text":"..."} while the answer streams, then
    * {"type":"done","covered":bool,"answer":"...","sources":[...]}, or
    * {"type":"error","message":"..."}.

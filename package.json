@@ -1,0 +1,12 @@
+{
+  "name": "hrflow-ai-drupal",
+  "private": true,
+  "description": "Browser tests for the HRFlow AI Assistant (Drupal edition).",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "screenshots": "SCREENSHOTS=1 playwright test screenshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

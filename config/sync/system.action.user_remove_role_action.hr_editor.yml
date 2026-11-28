@@ -1,0 +1,14 @@
+uuid: e3fb1b0b-1642-4e07-8c0d-87856f95a523
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hr_editor
+  module:
+    - user
+id: user_remove_role_action.hr_editor
+label: 'Remove the HR editor role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: hr_editor

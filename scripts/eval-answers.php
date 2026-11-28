@@ -11,11 +11,13 @@
  * Exit code 1 if any case fails. Answers vary a little between runs.
  */
 
-$model = $extra[0] ?? NULL;
-/** @var \Drupal\hrflow_assistant\HrAssistant $assistant */
-$assistant = \Drupal::service('hrflow_assistant.assistant');
+use Drupal\hrflow_assistant\HrAssistant;
 
-// [question, facts that must all appear (case-insensitive), cited URL, history].
+$model = $extra[0] ?? NULL;
+$assistant = \Drupal::service('hrflow_assistant.assistant');
+assert($assistant instanceof HrAssistant);
+
+// [question, facts that must appear (any case), cited URL, history].
 $cases = [
   ['How many unused leave days can I carry over, and until when?', ['5', '31 March'], '/policies/leave-policy'],
   ['How many days of annual leave do full-time employees get?', ['22'], '/policies/leave-policy'],
@@ -26,10 +28,15 @@ $cases = [
   ['How much is the home office allowance?', ['400'], '/policies/remote-work-policy'],
   ['আমি কত দিনের বার্ষিক ছুটি পাই?', ['22|২২'], '/policies/leave-policy'],
   // Follow-up that only makes sense with the previous turn.
-  ['And for part-time employees?', ['pro rata'], '/policies/leave-policy', [
-    ['role' => 'user', 'text' => 'How many days of annual leave do full-time employees get?'],
-    ['role' => 'assistant', 'text' => 'Full-time employees receive 22 days of paid annual leave per calendar year, plus public holidays [1].'],
-  ]],
+  [
+    'And for part-time employees?',
+    ['pro rata'],
+    '/policies/leave-policy',
+    [
+      ['role' => 'user', 'text' => 'How many days of annual leave do full-time employees get?'],
+      ['role' => 'assistant', 'text' => 'Full-time employees receive 22 days of paid annual leave [1].'],
+    ],
+  ],
   // Not in the documents: must be refused.
   ['What is the capital of France?', NULL, NULL],
   ['What is the company car policy for executives?', NULL, NULL],
