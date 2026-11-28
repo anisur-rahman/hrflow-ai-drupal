@@ -1,0 +1,11 @@
+uuid: eccb54e7-7c8a-494f-82ea-bb6018e95b12
+langcode: en
+status: true
+dependencies: {  }
+name: 'HR Policy'
+type: hr_policy
+description: 'An HR policy or guide. The HR assistant answers questions only from these pages.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

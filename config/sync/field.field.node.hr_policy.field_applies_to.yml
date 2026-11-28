@@ -1,0 +1,19 @@
+uuid: 3a049127-4101-4393-984b-5a71a220d0d1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_applies_to
+    - node.type.hr_policy
+id: node.hr_policy.field_applies_to
+field_name: field_applies_to
+entity_type: node
+bundle: hr_policy
+label: 'Applies to'
+description: 'Who this policy applies to.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,19 @@
+uuid: 3ddce600-79fa-431c-87f2-5b7252fa38bc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_policy_owner
+    - node.type.hr_policy
+id: node.hr_policy.field_policy_owner
+field_name: field_policy_owner
+entity_type: node
+bundle: hr_policy
+label: Owner
+description: 'The team responsible for this policy.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

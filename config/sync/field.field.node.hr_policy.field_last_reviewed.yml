@@ -1,0 +1,19 @@
+uuid: 7be8774e-7fc1-463a-9ae0-ef8c1c540060
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_last_reviewed
+    - node.type.hr_policy
+id: node.hr_policy.field_last_reviewed
+field_name: field_last_reviewed
+entity_type: node
+bundle: hr_policy
+label: 'Last reviewed'
+description: 'When the policy was last reviewed, e.g. "January 2026".'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

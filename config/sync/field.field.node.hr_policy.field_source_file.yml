@@ -1,0 +1,19 @@
+uuid: 491cafd3-72b0-4ff9-9e5d-5108eacf262d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_source_file
+    - node.type.hr_policy
+id: node.hr_policy.field_source_file
+field_name: field_source_file
+entity_type: node
+bundle: hr_policy
+label: 'Source file'
+description: 'File in hr-docs/ this page was imported from. Used to update instead of duplicating on re-import.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
