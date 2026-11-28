@@ -1,0 +1,32 @@
+uuid: 80585873-ae36-49d8-8a8a-5e6fbe815a94
+langcode: en
+status: true
+dependencies:
+  module:
+    - ai_search
+    - ai_vdb_provider_postgres
+id: hr_vectors
+name: 'HR vectors (pgvector)'
+description: 'Vector database for the HR assistant. PostgreSQL + pgvector in DDEV, embeddings from Ollama.'
+backend: search_api_ai_search
+backend_config:
+  chat_model: ollama__llama3_2_latest
+  database: postgres
+  database_settings:
+    database_name: vectors
+    collection: hr_policies
+    metric: cosine_similarity
+  embeddings_engine: ollama__nomic_embed_text_latest
+  embeddings_engine_configuration:
+    set_dimensions: true
+    dimensions: 768
+  embedding_strategy: heading_chunks
+  embedding_strategy_configuration:
+    chunk_size: '500'
+    embedding_collection_size: 10
+    chunk_min_overlap: '100'
+    contextual_content_max_percentage: '30'
+    skip_moderation: true
+    heading_levels:
+      - 2
+  include_raw_embedding_vector: false
