@@ -10,7 +10,7 @@ It is a rebuild of [HRFlow AI Assistant (Vue + Node)](https://github.com/anisur-
 
 ## Screenshots
 
-**HR assistant**: answers with cited sections, a Bengali question, and a question the policies do not cover.
+**HR assistant**: an answer with its cited section, a second question in the same conversation, and a question the policies do not cover.
 
 ![HR assistant chat](docs/screenshots/hr-assistant-chat.png)
 
@@ -171,7 +171,7 @@ Run everything with `npm install` (first time only), then `scripts/test-all.sh`:
 | Unit tests (PHPUnit) | How replies become answers: refusals, citations, guards for small-model mistakes | 10/10 |
 | Coding standards (`phpcs`, Drupal and DrupalPractice) | Custom module and scripts | Clean |
 | [`eval-retrieval.php`](scripts/eval-retrieval.php) | 15 questions with known answers: is the right policy and section found? | Right policy first: 15/15; right section first: 15/15 |
-| [`eval-answers.php`](scripts/eval-answers.php) | 12 questions through the whole pipeline: facts, cited page, Bengali, a follow-up, 3 questions the policies do not cover | `llama3.2` 12/12; `qwen2.5:1.5b` 12/12 (add `-- qwen2_5_1_5b`) |
+| [`eval-answers.php`](scripts/eval-answers.php) | 13 questions through the whole pipeline: facts, cited page, Bengali, a follow-up, a new topic mid-conversation, 3 questions the policies do not cover | `llama3.2` 13/13; `qwen2.5:1.5b` (add `-- qwen2_5_1_5b`) 13/13 on 2 of 3 runs, sometimes leaving the number out of its Bengali answer |
 | Browser tests (Playwright, installed Chrome) | Access per role, the assistant (sources, follow-up, Bengali, refusals, second model, CSRF, phone width), the editor AI tools | 14/14 |
 
 The evaluations and browser tests use the real local models, so wording varies between runs; the checks look for facts and sources, not exact text. `npm run screenshots` retakes the README screenshots.

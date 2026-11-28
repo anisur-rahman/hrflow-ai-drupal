@@ -74,7 +74,9 @@ TXT;
     $model = in_array($model, $this->allowedModels(), TRUE) ? $model : $this->config()->get('default_model');
     $bengali = (bool) preg_match('/\p{Bengali}/u', $question);
 
-    $search_query = $bengali ? $this->translateToEnglish($question, $model) : $question;
+    // The search query is always translated with the default model: the
+    // smaller model sometimes replied with a question instead of a translation.
+    $search_query = $bengali ? $this->translateToEnglish($question, $this->config()->get('default_model')) : $question;
     // Short follow-ups ("and until when?") need the previous question to find
     // the right section.
     $previous = $this->lastUserMessage($history);
@@ -206,16 +208,21 @@ TXT;
   }
 
   /**
-   * Builds the chat input: system prompt, recent history, excerpts + question.
+   * Builds the chat input: system prompt, excerpts, earlier turns, question.
    */
   protected function buildInput(array $prepared, string $question, array $history): ChatInput {
-    $messages = [];
+    // Earlier turns go into the one user message as labelled context, not as
+    // separate chat turns: with separate turns, small models answered
+    // NOT_COVERED to a new, unrelated question even though the right excerpt
+    // was retrieved. Old citations are removed because their numbers refer to
+    // excerpts the model no longer sees.
+    $conversation = '';
     $limit = (int) $this->config()->get('history_messages');
     foreach (array_slice($history, -$limit) as $message) {
-      $role = ($message['role'] ?? '') === 'assistant' ? 'assistant' : 'user';
-      $text = trim((string) ($message['text'] ?? ''));
+      $role = ($message['role'] ?? '') === 'assistant' ? 'Assistant' : 'Employee';
+      $text = trim(preg_replace('/\s*\[\d+\]/', '', (string) ($message['text'] ?? '')));
       if ($text !== '') {
-        $messages[] = new ChatMessage($role, $text);
+        $conversation .= "$role: $text\n";
       }
     }
 
@@ -223,9 +230,13 @@ TXT;
     foreach ($prepared['excerpts'] as $excerpt) {
       $context .= sprintf("[%d] %s - %s\n%s\n\n", $excerpt['n'], $excerpt['title'], $excerpt['section'], $excerpt['text']);
     }
-    $messages[] = new ChatMessage('user', "HR policy excerpts:\n\n" . $context . 'Question: ' . $question);
+    $prompt = "HR policy excerpts:\n\n" . $context;
+    if ($conversation !== '') {
+      $prompt .= "Earlier conversation (only to understand the question; answer from the excerpts):\n" . $conversation . "\n";
+    }
+    $prompt .= 'Question: ' . $question;
 
-    $input = new ChatInput($messages);
+    $input = new ChatInput([new ChatMessage('user', $prompt)]);
     $input->setSystemPrompt(sprintf(self::SYSTEM_PROMPT, $prepared['language']));
     return $input;
   }

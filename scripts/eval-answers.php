@@ -42,6 +42,17 @@ $cases = [
       ['role' => 'assistant', 'text' => 'Full-time employees receive 22 days of paid annual leave [1].'],
     ],
   ],
+  // A new topic after an earlier answer: the history must not make the model
+  // refuse (it did when history was sent as separate chat turns).
+  [
+    'How many days a week can I work from home?',
+    ['3'],
+    '/policies/remote-work-policy',
+    [
+      ['role' => 'user', 'text' => 'How many unused leave days can I carry over, and until when?'],
+      ['role' => 'assistant', 'text' => 'You may carry over 5 unused days, to use by 31 March [1].'],
+    ],
+  ],
   // Not in the documents: must be refused.
   ['What is the capital of France?', NULL, NULL],
   ['What is the company car policy for executives?', NULL, NULL],
