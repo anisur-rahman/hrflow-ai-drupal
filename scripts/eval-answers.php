@@ -11,7 +11,12 @@
  * Exit code 1 if any case fails. Answers vary a little between runs.
  */
 
+use Drupal\user\Entity\User;
 use Drupal\hrflow_assistant\HrAssistant;
+
+// Search results respect node access, and Drush runs as an anonymous user who
+// cannot read policies on this site. Run as the demo employee (or admin).
+\Drupal::service('account_switcher')->switchTo(user_load_by_name('employee') ?: User::load(1));
 
 $model = $extra[0] ?? NULL;
 $assistant = \Drupal::service('hrflow_assistant.assistant');
