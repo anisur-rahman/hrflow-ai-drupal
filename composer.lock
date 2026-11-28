@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "293bdab867aad8e0f1584c3177ad0feb",
+    "content-hash": "0fe75bc5065708784799d5ddf21c2a4b",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -1315,6 +1315,74 @@
                 "source": "https://git.drupalcode.org/project/ai"
             },
             "published-time": "2026-11-19T15:12:35+00:00"
+        },
+        {
+            "name": "drupal/ai_ckeditor",
+            "version": "1.5.0-beta6",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/ai_ckeditor.git",
+                "reference": "1.5.0-beta6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/ai_ckeditor-1.5.0-beta6.zip",
+                "reference": "1.5.0-beta6",
+                "shasum": "fa0e87f0a88a538a148d6cdf1637376db306f1f7"
+            },
+            "require": {
+                "drupal/ai": "^1.5",
+                "drupal/core": "^10.4 || ^11 || ^12"
+            },
+            "require-dev": {
+                "drupal/ai_context": "1.0.x-dev"
+            },
+            "suggest": {
+                "drupal/ai_context": "1.0.0-beta5 or later. Push site context into CKEditor AI tools via the Context Control Center consumer type."
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.5.0-beta6",
+                    "datestamp": "1795696536",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Beta releases are not covered by Drupal security advisories."
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "a.dmitriiev",
+                    "homepage": "https://www.drupal.org/user/3235287"
+                },
+                {
+                    "name": "kevinquillen",
+                    "homepage": "https://www.drupal.org/user/317279"
+                },
+                {
+                    "name": "marcus_johansson",
+                    "homepage": "https://www.drupal.org/user/385947"
+                },
+                {
+                    "name": "wouters_f",
+                    "homepage": "https://www.drupal.org/user/721548"
+                }
+            ],
+            "description": "Adds a plugin for CKEditor 5 to let editors prompt AI for text generation purposes.",
+            "homepage": "https://www.drupal.org/project/ai_ckeditor",
+            "keywords": [
+                "Actively maintained"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/ai_ckeditor",
+                "issues": "https://www.drupal.org/project/issues/ai_ckeditor"
+            },
+            "published-time": "2026-11-26T12:35:14+00:00"
         },
         {
             "name": "drupal/ai_content_suggestions",

@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.hr_policy.body
     - field.field.node.hr_policy.field_applies_to
+    - field.field.node.hr_policy.field_keywords
     - field.field.node.hr_policy.field_last_reviewed
     - field.field.node.hr_policy.field_policy_owner
     - field.field.node.hr_policy.field_source_file
@@ -41,6 +42,16 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_keywords:
+    type: entity_reference_autocomplete_tags
+    weight: 20
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_last_reviewed:
     type: string_textfield
     weight: 12
@@ -64,6 +75,13 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
     third_party_settings: {  }
   path:
     type: path

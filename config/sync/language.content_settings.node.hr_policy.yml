@@ -1,0 +1,16 @@
+uuid: 69a7e786-fe5f-4270-9fe0-195c4fead6eb
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.hr_policy
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: node.hr_policy
+target_entity_type_id: node
+target_bundle: hr_policy
+default_langcode: site_default
+language_alterable: true

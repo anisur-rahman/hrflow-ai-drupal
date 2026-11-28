@@ -18,6 +18,9 @@ default_providers:
   embeddings:
     provider_id: ollama
     model_id: nomic_embed_text_latest
+  translate_text:
+    provider_id: chat_translation
+    model_id: llama3_2_latest
 request_timeout: 60
 allowed_hosts: {  }
 allowed_hosts_rewrite_links: false

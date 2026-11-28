@@ -1,0 +1,9 @@
+uuid: df0d6565-f3bf-4a48-bdb3-c0af7c63d72f
+langcode: en
+status: true
+dependencies: {  }
+id: bn
+label: Bengali
+direction: ltr
+weight: 0
+locked: false

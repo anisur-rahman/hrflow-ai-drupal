@@ -1,0 +1,9 @@
+uuid: ac6aaaef-6ff3-4d9e-9a07-4dd969268a49
+langcode: en
+status: true
+dependencies: {  }
+name: Tones
+vid: tones
+description: 'Tones offered by the AI rewrite (Tone) tool in the editor.'
+weight: 0
+new_revision: false

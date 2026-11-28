@@ -1,0 +1,60 @@
+_core:
+  default_config_hash: BBoK3KpZG0gNA0wKXJ88p6noLoxK4FkC9HtucDRutyw
+field_widget_prompt: |
+  You will be asked to help with content suggestions based on the input in markdown format. Answer with
+  suggestions only, do not repeat the task description, do not use any other text except for the suggestions.
+  Do not include any explanations, only provide a RFC8259 compliant JSON response following this format without deviation:
+  ```
+  [
+    {"suggestion": "First suggested text"},
+    {"suggestion": "Second suggested text"},
+  ]
+  ```
+  If you are unable to generate a response, respond with "Insufficient information provided, please add more data before generating suggestions."
+plugins:
+  moderate:
+    enabled: false
+    model: null
+  readability:
+    enabled: false
+    model: null
+    prompt: |-
+      Provide a Flesch score of the following text as well as one sentence description of how that score should be interpreted.
+            Afterward, provide a brief list of suggested improvements to enhance readability, focusing on sentence length, word complexity, and overall structure.
+            Return it like so (in html), don't answer with other things than the score, the brief explanation and suggestions. no pleasantries or greetings.
+            Always answer in the following output format:
+      ````
+      <p class="score">
+      <b>Score</b>: SCORE<br>
+      <b>Explanation</b>: ONE SENTENCE TO EXPLAIN<br>
+      <b>Suggestions</b>: <ul><li>SUGGESTION 1</li></ul>
+      </p>
+      ````
+
+          Apart form the formatted output, return nothing else.
+
+            The input text:
+  summarise:
+    enabled: true
+    model: ollama__llama3_2_latest
+    prompt: 'Create a detailed summary of the following text in less than 130 words using the same language as the following text:'
+  taxonomy_suggest:
+    enabled: true
+    model: ollama__llama3_2_latest
+    prompt_open: suggest_tags__hr_keywords
+    prompt_from_voc: suggest_vocabulary__suggest_vocabulary_default
+  title_suggest:
+    enabled: true
+    model: ollama__llama3_2_latest
+    prompt: 'Suggest an SEO friendly title for this page based off of the following content in 10 words or less, in the same language as the input:'
+  tone:
+    enabled: true
+    model: ollama__llama3_2_latest
+    prompt: 'Change the tone of the following text to be {{ tone }} using the same language as the following text:'
+    taxonomy: tones
+    taxonomy_enabled: true
+entity_types:
+  node:
+    bundles:
+      hr_policy: hr_policy
+    mode: enable
