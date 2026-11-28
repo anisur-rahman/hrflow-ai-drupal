@@ -4,7 +4,22 @@ All modules and themes enabled on the site (54), **why each one was chosen**, th
 
 To regenerate the list: `ddev drush pm:list --status=enabled`.
 
-**Contents:** [Ground rules](#ground-rules-behind-the-choices) · [At a glance](#at-a-glance) · [AI and search](#ai-and-search-modules) · [Editor AI](#editor-ai-modules) · [Custom module](#custom-module) · [Drupal core](#drupal-core) · [Not enabled](#installed-but-not-enabled) · [Libraries and tools](#libraries-and-tools) · [Updating](#when-updating)
+**Contents:** [Screenshots](#screenshots) · [Ground rules](#ground-rules-behind-the-choices) · [At a glance](#at-a-glance) · [AI and search](#ai-and-search-modules) · [Editor AI](#editor-ai-modules) · [Custom module](#custom-module) · [Drupal core](#drupal-core) · [Not enabled](#installed-but-not-enabled) · [Libraries and tools](#libraries-and-tools) · [Updating](#when-updating)
+
+## Screenshots
+
+From **Extend** (`/admin/modules`) on the running site. Retake them with `npm run screenshots`.
+
+**AI-related packages.** A checked box means enabled; an empty box means installed but deliberately left off, for example AI Automators, AI Logging and Drupal AI's own chatbot (AI Assistant API, AI Chatbot). The reasons are below.
+
+![AI-related packages on the Extend page](screenshots/admin-modules-ai.png)
+
+<details>
+<summary><strong>Every enabled module</strong> (switched-off modules hidden; a long image)</summary>
+
+![All enabled modules on the Extend page](screenshots/admin-modules-enabled.png)
+
+</details>
 
 ## Ground rules behind the choices
 

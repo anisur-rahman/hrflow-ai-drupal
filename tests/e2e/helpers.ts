@@ -3,6 +3,7 @@ import { expect, type Page } from "@playwright/test";
 // Local demo accounts created by scripts/configure-roles.php.
 export const EMPLOYEE = { name: "employee", pass: "demo-employee" };
 export const HR_EDITOR = { name: "hr.editor", pass: "demo-hr-editor" };
+export const ADMIN = { name: "admin", pass: "admin" };
 
 export async function logIn(page: Page, account: { name: string; pass: string }) {
     await page.goto("/user/login");
