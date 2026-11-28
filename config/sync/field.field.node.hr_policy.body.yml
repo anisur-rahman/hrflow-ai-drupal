@@ -1,0 +1,24 @@
+uuid: d96cfc73-c679-4765-b928-cab9178dc424
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.hr_policy
+  module:
+    - text
+id: node.hr_policy.body
+field_name: body
+entity_type: node
+bundle: hr_policy
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

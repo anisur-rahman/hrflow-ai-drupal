@@ -1,0 +1,60 @@
+uuid: 238ebdb3-f5a5-4a7a-92da-45c93edf44b5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.hr_policy.body
+    - field.field.node.hr_policy.field_applies_to
+    - field.field.node.hr_policy.field_last_reviewed
+    - field.field.node.hr_policy.field_policy_owner
+    - field.field.node.hr_policy.field_source_file
+    - node.type.hr_policy
+  module:
+    - text
+    - user
+id: node.hr_policy.default
+targetEntityType: node
+bundle: hr_policy
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_applies_to:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: -9
+    region: content
+  field_last_reviewed:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: -8
+    region: content
+  field_policy_owner:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: -10
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_source_file: true

@@ -26,7 +26,8 @@
         "drupal/core-recommended": "^11.4",
         "drupal/key": "^1.23",
         "drupal/search_api": "^1.43",
-        "drush/drush": "^13.8"
+        "drush/drush": "^13.8",
+        "league/commonmark": "^2"
     },
     "conflict": {
         "drupal/drupal": "*"
