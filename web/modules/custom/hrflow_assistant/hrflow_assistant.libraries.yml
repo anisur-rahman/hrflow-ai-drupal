@@ -1,0 +1,11 @@
+assistant:
+  version: VERSION
+  js:
+    js/hr-assistant.js: {}
+  css:
+    component:
+      css/hr-assistant.css: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

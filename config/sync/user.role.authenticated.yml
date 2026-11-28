@@ -7,6 +7,7 @@ dependencies:
   module:
     - file
     - filter
+    - hrflow_assistant
     - system
 _core:
   default_config_hash: wkW7P5A53YhGmsgamrmTbfwpZrqdnPYiJdoAZQtdmJg
@@ -17,4 +18,5 @@ is_admin: false
 permissions:
   - 'access content'
   - 'delete own files'
+  - 'use hr assistant'
   - 'use text format basic_html'

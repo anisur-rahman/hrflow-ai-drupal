@@ -1,0 +1,101 @@
+.hrflow-assistant {
+  --hrflow-user: #e8eefc;
+  --hrflow-assistant: #f4f5f7;
+  --hrflow-border: #d4d8e0;
+  --hrflow-muted: #5b6270;
+  --hrflow-error: #b42318;
+  max-width: 48rem;
+}
+
+.hrflow-assistant__intro {
+  color: var(--hrflow-muted);
+}
+
+.hrflow-assistant__examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-end: 1rem;
+}
+
+.hrflow-assistant__example {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--hrflow-border);
+  border-radius: 1rem;
+  background: #fff;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.hrflow-assistant__example:hover,
+.hrflow-assistant__example:focus-visible {
+  border-color: currentColor;
+}
+
+.hrflow-assistant__messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.hrflow-assistant__message {
+  max-width: 85%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--hrflow-assistant);
+}
+
+.hrflow-assistant__message--user {
+  align-self: flex-end;
+  background: var(--hrflow-user);
+}
+
+.hrflow-assistant__text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.hrflow-assistant__message.is-pending .hrflow-assistant__text {
+  color: var(--hrflow-muted);
+  font-style: italic;
+}
+
+.hrflow-assistant__message.is-not-covered .hrflow-assistant__text {
+  color: var(--hrflow-muted);
+}
+
+.hrflow-assistant__message.is-error .hrflow-assistant__text {
+  color: var(--hrflow-error);
+}
+
+.hrflow-assistant__sources {
+  margin-block-start: 0.5rem;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--hrflow-border);
+  font-size: 0.875rem;
+}
+
+.hrflow-assistant__sources ul {
+  margin: 0.25rem 0 0;
+  padding-inline-start: 1.25rem;
+}
+
+.hrflow-assistant__form textarea {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.hrflow-assistant__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: 0.5rem;
+}
+
+.hrflow-assistant__controls [data-reset] {
+  margin-inline-start: auto;
+}

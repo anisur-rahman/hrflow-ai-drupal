@@ -1,0 +1,9 @@
+name: 'HRFlow Assistant'
+type: module
+description: 'HR policy Q&A: retrieves HR Policy sections from AI Search and answers with a local model, citing sources.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - ai:ai
+  - ai_search:ai_search
+  - search_api:search_api
