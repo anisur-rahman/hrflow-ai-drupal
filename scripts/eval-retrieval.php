@@ -13,7 +13,12 @@
  * Exit code 1 if hit@3 is below 100%.
  */
 
+use Drupal\user\Entity\User;
 use Drupal\search_api\Entity\Index;
+
+// Search results respect node access, and Drush runs as an anonymous user who
+// cannot read policies on this site. Run as the demo employee (or admin).
+\Drupal::service('account_switcher')->switchTo(user_load_by_name('employee') ?: User::load(1));
 
 // Question => [source file, heading of the section holding the answer].
 $cases = [

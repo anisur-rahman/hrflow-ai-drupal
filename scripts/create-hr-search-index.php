@@ -180,6 +180,17 @@ if ($index->getTrackerId() !== 'ai_search_tracker') {
   echo "Switched index to the AI Search tracker\n";
 }
 
+// The pgvector table is created when the server is saved in the admin form,
+// but not when the site is installed from config/sync: create it if missing.
+$backend_config = Server::load('hr_vectors')->getBackendConfig();
+$vdb = \Drupal::service('ai.vdb_provider')->createInstance('postgres');
+$database = $backend_config['database_settings']['database_name'];
+$collection = $backend_config['database_settings']['collection'];
+if (!in_array($collection, $vdb->getCollections($database), TRUE)) {
+  $vdb->createCollection($collection, (int) $backend_config['embeddings_engine_configuration']['dimensions'], database: $database);
+  echo "Created pgvector table $collection\n";
+}
+
 // Re-saving the index makes the pgvector provider add a column for each
 // "attributes" field. The table was created with the server, before these
 // options existed, and inserts fail without the columns.

@@ -1,0 +1,44 @@
+uuid: 9aa3dea5-5632-4a49-9363-9fccf715f7c8
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.basic_html
+    - node.type.hr_policy
+    - taxonomy.vocabulary.keywords
+  module:
+    - ai_ckeditor
+    - ai_content_suggestions
+    - ai_translate
+    - content_translation
+    - filter
+    - navigation
+    - node
+    - path
+    - system
+    - taxonomy
+id: hr_editor
+label: 'HR editor'
+weight: 4
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access ai content suggestion tools'
+  - 'access content overview'
+  - 'access navigation'
+  - 'create ai content translation'
+  - 'create content translations'
+  - 'create hr_policy content'
+  - 'create terms in keywords'
+  - 'create url aliases'
+  - 'delete any hr_policy content'
+  - 'edit any hr_policy content'
+  - 'edit terms in keywords'
+  - 'revert hr_policy revisions'
+  - 'translate hr_policy node'
+  - 'update content translations'
+  - 'use ai ckeditor'
+  - 'use text format basic_html'
+  - 'view hr_policy revisions'
+  - 'view own unpublished content'
+  - 'view the administration theme'

@@ -5,18 +5,18 @@
  * Creates the "HR Policy" content type and its fields. Safe to run again.
  *
  * Usage: ddev drush php:script scripts/create-hr-policy-type.php
- * Afterwards export with: ddev drush cex -y
+ * Afterwards export with: ddev drush cex -y.
  */
 
 use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\node\Entity\NodeType;
 
-const BUNDLE = 'hr_policy';
+$bundle = 'hr_policy';
 
-if (!NodeType::load(BUNDLE)) {
+if (!NodeType::load($bundle)) {
   NodeType::create([
-    'type' => BUNDLE,
+    'type' => $bundle,
     'name' => 'HR Policy',
     'description' => 'An HR policy or guide. The HR assistant answers questions only from these pages.',
     'new_revision' => TRUE,
@@ -35,11 +35,11 @@ if (!FieldStorageConfig::loadByName('node', 'body')) {
     'type' => 'text_with_summary',
   ])->save();
 }
-if (!FieldConfig::loadByName('node', BUNDLE, 'body')) {
+if (!FieldConfig::loadByName('node', $bundle, 'body')) {
   FieldConfig::create([
     'field_name' => 'body',
     'entity_type' => 'node',
-    'bundle' => BUNDLE,
+    'bundle' => $bundle,
     'label' => 'Body',
     'settings' => ['display_summary' => FALSE],
   ])->save();
@@ -51,11 +51,14 @@ $fields = [
   'field_policy_owner' => ['Owner', 'The team responsible for this policy.'],
   'field_applies_to' => ['Applies to', 'Who this policy applies to.'],
   'field_last_reviewed' => ['Last reviewed', 'When the policy was last reviewed, e.g. "January 2026".'],
-  'field_source_file' => ['Source file', 'File in hr-docs/ this page was imported from. Used to update instead of duplicating on re-import.'],
+  'field_source_file' => [
+    'Source file',
+    'File in hr-docs/ this page was imported from. Used to update instead of duplicating on re-import.',
+  ],
 ];
 
-$form = \Drupal::service('entity_display.repository')->getFormDisplay('node', BUNDLE);
-$view = \Drupal::service('entity_display.repository')->getViewDisplay('node', BUNDLE);
+$form = \Drupal::service('entity_display.repository')->getFormDisplay('node', $bundle);
+$view = \Drupal::service('entity_display.repository')->getViewDisplay('node', $bundle);
 $weight = 10;
 
 foreach ($fields as $name => [$label, $help]) {
@@ -67,11 +70,11 @@ foreach ($fields as $name => [$label, $help]) {
       'settings' => ['max_length' => 255],
     ])->save();
   }
-  if (!FieldConfig::loadByName('node', BUNDLE, $name)) {
+  if (!FieldConfig::loadByName('node', $bundle, $name)) {
     FieldConfig::create([
       'field_name' => $name,
       'entity_type' => 'node',
-      'bundle' => BUNDLE,
+      'bundle' => $bundle,
       'label' => $label,
       'description' => $help,
     ])->save();

@@ -1,0 +1,14 @@
+uuid: 892fe8e1-8ce2-4de9-a986-8244772860b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hr_editor
+  module:
+    - user
+id: user_add_role_action.hr_editor
+label: 'Add the HR editor role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: hr_editor
