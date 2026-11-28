@@ -1,0 +1,9 @@
+uuid: 841491a5-1593-49a5-9a14-2d90d0f50808
+langcode: en
+status: true
+dependencies: {  }
+name: Keywords
+vid: keywords
+description: 'Keywords for HR policies (AI can suggest them).'
+weight: 0
+new_revision: false

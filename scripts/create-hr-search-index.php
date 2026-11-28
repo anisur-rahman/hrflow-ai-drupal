@@ -158,6 +158,17 @@ if (!$index->getField('url')) {
   echo "Added url field\n";
 }
 
+// English pages only: nomic-embed-text is an English model, and the assistant
+// translates Bengali questions to English before searching. Bengali
+// translations of policies are for reading, not for retrieval.
+$datasource = $index->getDatasource('entity:node');
+$datasource_config = $datasource->getConfiguration();
+if (($datasource_config['languages'] ?? []) !== ['default' => FALSE, 'selected' => ['en']]) {
+  $datasource_config['languages'] = ['default' => FALSE, 'selected' => ['en']];
+  $datasource->setConfiguration($datasource_config);
+  echo "Index limited to English pages\n";
+}
+
 // Use the AI Search tracker. With the default "Basic" tracker, editing a page
 // does not reset its chunk progress (search_api_item.processed_chunks), so the
 // next indexing run deletes the old chunks and writes none: the page silently

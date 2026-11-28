@@ -77,8 +77,9 @@ datasource_settings:
       selected:
         - hr_policy
     languages:
-      default: true
-      selected: {  }
+      default: false
+      selected:
+        - en
 processor_settings:
   add_url: {  }
   aggregated_field: {  }

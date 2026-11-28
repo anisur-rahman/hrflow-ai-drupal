@@ -1,0 +1,25 @@
+uuid: 76760d4a-152c-42ab-80d8-b7089f22e50e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_keywords
+    - node.type.hr_policy
+    - taxonomy.vocabulary.keywords
+id: node.hr_policy.field_keywords
+field_name: field_keywords
+entity_type: node
+bundle: hr_policy
+label: Keywords
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      keywords: keywords
+    auto_create: true
+field_type: entity_reference

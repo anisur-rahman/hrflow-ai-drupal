@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.hr_policy.body
     - field.field.node.hr_policy.field_applies_to
+    - field.field.node.hr_policy.field_keywords
     - field.field.node.hr_policy.field_last_reviewed
     - field.field.node.hr_policy.field_policy_owner
     - field.field.node.hr_policy.field_source_file
@@ -33,6 +34,14 @@ content:
     third_party_settings: {  }
     weight: -9
     region: content
+  field_keywords:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 20
+    region: content
   field_last_reviewed:
     type: string
     label: inline
@@ -58,3 +67,5 @@ content:
     region: content
 hidden:
   field_source_file: true
+  langcode: true
+  search_api_excerpt: true

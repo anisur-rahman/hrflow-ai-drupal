@@ -12,7 +12,7 @@ bundle: hr_policy
 label: 'Source file'
 description: 'File in hr-docs/ this page was imported from. Used to update instead of duplicating on re-import.'
 required: false
-translatable: true
+translatable: false
 default_value: {  }
 default_value_callback: ''
 settings: {  }

@@ -1,0 +1,8 @@
+uuid: 8a7e9185-fe24-48ec-a516-8230d89dfdba
+langcode: en
+status: true
+dependencies: {  }
+id: suggest_tags__hr_keywords
+label: 'HR policy keywords'
+type: suggest_tags
+prompt: 'Suggest up to five specific keywords for the topics covered by the following HR policy text, for example "annual leave", "sick leave" or "expense approval". Do not use generic words such as employee, company, policy, handbook or guidelines. Use the same language as the input text. Reply with a comma delimited list only.'
