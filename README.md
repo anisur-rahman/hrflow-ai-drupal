@@ -110,7 +110,8 @@ These came up while building and are worth knowing for anyone combining these mo
 
 | Release | Date | Contents |
 |---|---|---|
-| v1.0 | 2026-11-28 | HR assistant with RAG, editor AI tools, roles, tests |
+| [v1.0.1](https://github.com/anisur-rahman/hrflow-ai-drupal/releases/tag/v1.0.1) (latest) | 2026-11-28 | Fix: no false "not covered" on a new topic mid-conversation; reliable Bengali search with either model; module guide; project structure |
+| [v1.0](https://github.com/anisur-rahman/hrflow-ai-drupal/releases/tag/v1.0) | 2026-11-28 | HR assistant with RAG, editor AI tools, roles, tests |
 
 | Component | Version |
 |---|---|
