@@ -1,0 +1,17 @@
+{
+    "_hash": "c9353b8885943b63726958b78793f882556d943ff27e5fa03f25e28d769c4dcf",
+    "patches": {
+        "drupal/ai_provider_ollama": [
+            {
+                "package": "drupal/ai_provider_ollama",
+                "description": "Batch embeddings: map Drupal model ID to Ollama model name (local fix, see patches/)",
+                "url": "patches/ai_provider_ollama-embeddings-collection-model-id.patch",
+                "sha256": "a3fa4e95d81357d9e8c3f43f6dca073a3cbdf4fa54a50a1a081317e470ea47e0",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ]
+    }
+}

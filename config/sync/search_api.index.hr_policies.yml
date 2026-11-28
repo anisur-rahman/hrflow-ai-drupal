@@ -1,0 +1,92 @@
+uuid: 98a1ecd9-2a73-405e-add9-9fc836b8d627
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - field.storage.node.field_applies_to
+    - field.storage.node.field_last_reviewed
+    - field.storage.node.field_policy_owner
+    - search_api.server.hr_vectors
+  module:
+    - ai_search
+    - node
+id: hr_policies
+name: 'HR policies (RAG)'
+description: 'Published HR Policy pages, chunked by section for the HR assistant.'
+read_only: false
+field_settings:
+  body:
+    label: Body
+    datasource_id: 'entity:node'
+    property_path: body
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.body
+  field_applies_to:
+    label: 'Applies to'
+    datasource_id: 'entity:node'
+    property_path: field_applies_to
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_applies_to
+  field_last_reviewed:
+    label: 'Last reviewed'
+    datasource_id: 'entity:node'
+    property_path: field_last_reviewed
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_last_reviewed
+  field_policy_owner:
+    label: Owner
+    datasource_id: 'entity:node'
+    property_path: field_policy_owner
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_policy_owner
+  nid:
+    label: ID
+    datasource_id: 'entity:node'
+    property_path: nid
+    type: integer
+    dependencies:
+      module:
+        - node
+  title:
+    label: Title
+    datasource_id: 'entity:node'
+    property_path: title
+    type: string
+    dependencies:
+      module:
+        - node
+datasource_settings:
+  'entity:node':
+    bundles:
+      default: false
+      selected:
+        - hr_policy
+    languages:
+      default: true
+      selected: {  }
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  custom_value: {  }
+  entity_status: {  }
+  entity_type: {  }
+  language_with_fallback: {  }
+  rendered_item: {  }
+tracker_settings:
+  ai_search_tracker:
+    indexing_order: fifo
+options:
+  cron_limit: 50
+  delete_on_fail: true
+  index_directly: true
+  track_changes_in_references: true
+server: hr_vectors

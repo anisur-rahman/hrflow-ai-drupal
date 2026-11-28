@@ -1,0 +1,18 @@
+index_id: hr_policies
+control_field_max_length: false
+exclude_chunk_from_metadata: false
+exclude_title: false
+indexing_options:
+  title:
+    indexing_option: contextual_content
+  body:
+    indexing_option: main_content
+  field_applies_to:
+    indexing_option: contextual_content
+  field_policy_owner:
+    indexing_option: attributes
+  field_last_reviewed:
+    indexing_option: attributes
+  nid:
+    indexing_option: attributes
+results_cache_mode: per_role

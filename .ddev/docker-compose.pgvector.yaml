@@ -1,0 +1,29 @@
+# pgvector: PostgreSQL with the vector extension, used by AI Search (RAG).
+# Drupal itself keeps using DDEV's MariaDB. Reachable from the web container
+# as host "pgvector", port 5432. No port is published on the Mac, so it cannot
+# clash with the other HRFlow project's pgvector on 5433.
+services:
+  pgvector:
+    container_name: ddev-${DDEV_SITENAME}-pgvector
+    image: pgvector/pgvector:pg17
+    restart: "no"
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    environment:
+      POSTGRES_DB: vectors
+      POSTGRES_USER: hrflow
+      POSTGRES_PASSWORD: hrflow-local-only
+    volumes:
+      - pgvector-data:/var/lib/postgresql/data
+      - ./pgvector-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hrflow -d vectors"]
+      interval: 5s
+      retries: 20
+  web:
+    environment:
+      - PGVECTOR_PASSWORD=hrflow-local-only
+
+volumes:
+  pgvector-data:
