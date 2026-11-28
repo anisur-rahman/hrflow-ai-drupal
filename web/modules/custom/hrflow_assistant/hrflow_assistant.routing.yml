@@ -1,0 +1,19 @@
+hrflow_assistant.page:
+  path: '/hr-assistant'
+  defaults:
+    _controller: '\Drupal\hrflow_assistant\Controller\HrAssistantController::page'
+    _title: 'HR Assistant'
+  requirements:
+    _permission: 'use hr assistant'
+
+hrflow_assistant.ask:
+  path: '/hr-assistant/ask'
+  defaults:
+    _controller: '\Drupal\hrflow_assistant\Controller\HrAssistantController::ask'
+  methods: [POST]
+  requirements:
+    _permission: 'use hr assistant'
+    _csrf_request_header_token: 'TRUE'
+    _format: json
+  options:
+    no_cache: TRUE

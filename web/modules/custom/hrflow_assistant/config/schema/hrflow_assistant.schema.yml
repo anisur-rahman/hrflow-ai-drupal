@@ -1,0 +1,27 @@
+hrflow_assistant.settings:
+  type: config_object
+  label: 'HRFlow Assistant settings'
+  mapping:
+    index:
+      type: string
+      label: 'Search API index with the HR policy chunks'
+    default_model:
+      type: string
+      label: 'Default Ollama model (Drupal model ID)'
+    allowed_models:
+      type: sequence
+      label: 'Models users may choose'
+      sequence:
+        type: string
+    top_k:
+      type: integer
+      label: 'Number of sections to retrieve'
+    min_score:
+      type: float
+      label: 'Minimum similarity score; below it the question counts as not covered'
+    history_messages:
+      type: integer
+      label: 'Previous messages sent to the model'
+    temperature:
+      type: float
+      label: 'Sampling temperature'

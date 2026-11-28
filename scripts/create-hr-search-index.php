@@ -134,6 +134,7 @@ if (!Index::load('hr_policies')) {
     'title' => ['indexing_option' => 'contextual_content'],
     'body' => ['indexing_option' => 'main_content'],
     'field_applies_to' => ['indexing_option' => 'contextual_content'],
+    'url' => ['indexing_option' => 'contextual_content'],
     'field_policy_owner' => ['indexing_option' => 'attributes'],
     'field_last_reviewed' => ['indexing_option' => 'attributes'],
     'nid' => ['indexing_option' => 'attributes'],
@@ -142,6 +143,20 @@ if (!Index::load('hr_policies')) {
 ])->save();
 
 $index = Index::load('hr_policies');
+
+// The page URL (e.g. /policies/leave-policy) on every chunk, for citations.
+if (!$index->getField('url')) {
+  $index->addProcessor(\Drupal::service('search_api.plugin_helper')->createProcessorPlugin($index, 'add_url'));
+  $url_field = \Drupal::service('search_api.fields_helper')
+    ->createField($index, 'url', [
+      'label' => 'Source URL',
+      'property_path' => 'search_api_url',
+      'type' => 'string',
+      'configuration' => ['absolute' => FALSE],
+    ]);
+  $index->addField($url_field);
+  echo "Added url field\n";
+}
 
 // Use the AI Search tracker. With the default "Basic" tracker, editing a page
 // does not reset its chunk progress (search_api_item.processed_chunks), so the

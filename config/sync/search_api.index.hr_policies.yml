@@ -64,6 +64,12 @@ field_settings:
     dependencies:
       module:
         - node
+  url:
+    label: 'Source URL'
+    property_path: search_api_url
+    type: string
+    configuration:
+      absolute: false
 datasource_settings:
   'entity:node':
     bundles:

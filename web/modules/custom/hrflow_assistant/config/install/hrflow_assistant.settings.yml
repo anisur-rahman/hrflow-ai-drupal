@@ -1,0 +1,9 @@
+index: hr_policies
+default_model: llama3_2_latest
+allowed_models:
+  - llama3_2_latest
+  - qwen2_5_1_5b
+top_k: 4
+min_score: 0.5
+history_messages: 6
+temperature: 0.1

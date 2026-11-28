@@ -1,0 +1,4 @@
+services:
+  hrflow_assistant.assistant:
+    class: Drupal\hrflow_assistant\HrAssistant
+    arguments: ['@config.factory', '@entity_type.manager', '@ai.provider']
