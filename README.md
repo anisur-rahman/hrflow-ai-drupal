@@ -6,7 +6,7 @@ It is a rebuild of [HRFlow AI Assistant (Vue + Node)](https://github.com/anisur-
 
 > HRFlow Demo Ltd is fictional. The six HR documents in [`hr-docs/`](hr-docs) are sample data written for this demo.
 
-**Contents:** [Screenshots](#screenshots) · [Features](#features) · [How it works](#how-it-works) · [Why a custom assistant module](#why-a-custom-assistant-module) · [Problems found and fixed](#problems-found-and-fixed) · [Versions](#versions) · [Setup](#setup) · [Tests](#tests) · [Cost and billing](#cost-and-billing) · [Limitations](#limitations) · [Project structure](#project-structure)
+**Contents:** [Screenshots](#screenshots) · [Features](#features) · [How it works](#how-it-works) · [Why a custom assistant module](#why-a-custom-assistant-module) · [Problems found and fixed](#problems-found-and-fixed) · [Versions](#versions) · [Modules used](docs/MODULES.md) · [Setup](#setup) · [Tests](#tests) · [Cost and billing](#cost-and-billing) · [Limitations](#limitations) · [Project structure](#project-structure)
 
 ## Screenshots
 
@@ -125,6 +125,8 @@ These came up while building and are worth knowing for anyone combining these mo
 | Drush | 13.8 |
 | PostgreSQL / pgvector | 17 / 0.8.7 |
 | Ollama | 0.40 |
+
+The full list of enabled modules, what each one is used for, and what is installed but left off is in **[docs/MODULES.md](docs/MODULES.md)**.
 
 Several of these modules are alpha, beta or release candidate versions. They were the newest available on 2026-11-28, and the stable alternatives were deprecated or needed the unreleased Drupal AI 2.x.
 
