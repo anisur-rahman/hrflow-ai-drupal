@@ -202,23 +202,115 @@ The `openai-php/client` library in `vendor/` is a dependency of Drupal AI. The O
 
 ## Project structure
 
+A standard Drupal 11 Composer project. Everything specific to HRFlow is in the folders marked ★; the rest is Drupal, contributed modules and tooling.
+
+```text
+hrflow-ai-drupal/
+├── ★ web/modules/custom/hrflow_assistant/   The HR assistant (custom Drupal module)
+├── ★ config/sync/                           All site configuration, exported to YAML (201 files)
+├── ★ hr-docs/                               The six fictional HR policies, in Markdown
+├── ★ scripts/                               Setup, configuration, evaluation and test scripts
+├── ★ tests/e2e/                             Playwright browser tests and screenshot tasks
+├── ★ patches/                               Local fix for the Ollama provider
+├── ★ docs/                                  Module guide and screenshots
+├── .ddev/                                   Local environment: DDEV + the pgvector container
+├── web/                                     Drupal web root (core and contrib are installed by Composer)
+├── composer.json · composer.lock            PHP dependencies (Drupal, Drupal AI, Search API…)
+├── patches.lock.json                        Records the applied patches (composer-patches 2)
+├── package.json · playwright.config.ts      Browser test tooling
+└── README.md
 ```
-config/sync/                     Drupal configuration (content type, index, AI settings, roles, views…)
-hr-docs/                         The six fictional HR policies (Markdown), imported as pages
-patches/                         Local patch for the Ollama provider (batch embeddings)
-scripts/
-  setup.sh                       Build the site from this repository
-  test-all.sh                    Run all checks
-  create-hr-policy-type.php      HR Policy content type and fields
-  import-hr-docs.php             Markdown -> HR Policy pages (re-runnable, revisions)
-  create-hr-search-index.php     AI Search server + index, pgvector table, tracker
-  configure-ai-editor-tools.php  AI Assistant in the editor toolbar, tones
-  configure-ai-content-suggestions.php  Sidebar suggestions and the keywords prompt
-  configure-roles.php            Access, HR editor role, demo accounts
-  suggest-keywords.php           AI keywords for the policies (optional)
-  eval-retrieval.php             Retrieval evaluation
-  eval-answers.php               Answer evaluation
-tests/e2e/                       Playwright browser tests and screenshot tasks
-web/modules/custom/hrflow_assistant/   The HR assistant module (service, controller, JS, CSS, unit tests)
-.ddev/docker-compose.pgvector.yaml     pgvector container
+
+### The HR assistant module
+
+[`web/modules/custom/hrflow_assistant`](web/modules/custom/hrflow_assistant): the only custom PHP in the project.
+
+```text
+hrflow_assistant/
+├── src/
+│   ├── HrAssistant.php                      The RAG pipeline: translate the query, search, decide "covered",
+│   │                                        prompt the model, turn citations into source links
+│   ├── Controller/HrAssistantController.php The /hr-assistant page and the streaming endpoint POST /hr-assistant/ask
+│   └── Hook/HrflowAssistantHooks.php        hook_theme (Drupal 11 attribute-based hooks)
+├── js/hr-assistant.js                       Chat UI: sends the question, reads the event stream, shows sources
+├── css/hr-assistant.css                     Chat styles (phone-friendly)
+├── templates/hrflow-assistant.html.twig     Page markup: intro, example questions, messages, form
+├── config/
+│   ├── install/hrflow_assistant.settings.yml  Defaults: models allowed, top 4 sections, minimum score 0.5…
+│   └── schema/hrflow_assistant.schema.yml     Config schema for those settings
+├── tests/src/Unit/HrAssistantTest.php       Unit tests: refusals, citations, guards (no model needed)
+├── hrflow_assistant.routing.yml             Routes, permission checks and CSRF protection
+├── hrflow_assistant.permissions.yml         "Use the HR assistant" permission
+├── hrflow_assistant.services.yml            Registers the HrAssistant service
+├── hrflow_assistant.libraries.yml           Attaches the JS and CSS
+├── hrflow_assistant.links.menu.yml          "HR Assistant" link in the main menu
+└── hrflow_assistant.info.yml                Module definition and dependencies
 ```
+
+### Scripts
+
+[`scripts/`](scripts): run from the project folder; the PHP scripts run inside Drupal with `ddev drush php:script`. They are safe to run more than once.
+
+| Script | What it does | When |
+|---|---|---|
+| [`setup.sh`](scripts/setup.sh) | Builds the whole site from the repository (runs the steps below in order) | Once, after cloning |
+| [`test-all.sh`](scripts/test-all.sh) | Runs every check: unit tests, coding standards, evaluations, browser tests | Before committing |
+| [`create-hr-policy-type.php`](scripts/create-hr-policy-type.php) | The HR Policy content type and its fields | Already in `config/sync`; kept as documentation |
+| [`import-hr-docs.php`](scripts/import-hr-docs.php) | Imports `hr-docs/*.md` as HR Policy pages; re-running updates changed pages as new revisions | After editing a file in `hr-docs/` |
+| [`create-hr-search-index.php`](scripts/create-hr-search-index.php) | Search server, index, tracker, the pgvector table and its columns | Setup; after changing index settings |
+| [`configure-ai-editor-tools.php`](scripts/configure-ai-editor-tools.php) | The AI Assistant button in the editor and the Tones terms | Setup |
+| [`configure-ai-content-suggestions.php`](scripts/configure-ai-content-suggestions.php) | The edit-form sidebar and the HR keywords prompt | When re-applying settings |
+| [`configure-roles.php`](scripts/configure-roles.php) | Access rules, the HR editor role, the local demo accounts | Setup |
+| [`suggest-keywords.php`](scripts/suggest-keywords.php) | Fills empty Keywords with AI suggestions, saved as reviewable revisions | Optional |
+| [`eval-retrieval.php`](scripts/eval-retrieval.php) | 15 known-answer questions: is the right section found? | After changing chunking, index or embeddings |
+| [`eval-answers.php`](scripts/eval-answers.php) | 13 questions through the whole pipeline (add `-- <model_id>` for another model) | After changing prompts, models or `HrAssistant.php` |
+
+### Configuration
+
+[`config/sync`](config/sync) holds the whole site setup. The files specific to this project:
+
+| What | Files |
+|---|---|
+| HR Policy content type | `node.type.hr_policy`, `field.field.node.hr_policy.*`, `core.entity_*_display.node.hr_policy.default` |
+| Search and vectors | `search_api.server.hr_vectors`, `search_api.index.hr_policies`, `ai_search.index.hr_policies`, `ai_vdb_provider_postgres.settings`, `key.key.pgvector_password` |
+| AI models and prompts | `ai.settings` (default models), `ai_provider_ollama.settings`, `ai.ai_prompt.*` (including `suggest_tags__hr_keywords`) |
+| Editor AI | `editor.editor.basic_html` (AI Assistant button), `ai_ckeditor.settings`, `ai_content_suggestions.settings`, `ai_translate.settings` |
+| The assistant | `hrflow_assistant.settings` |
+| Access and roles | `user.role.*` (including `hr_editor`), `system.site` (front page, login page for 403) |
+| Lists, menus, vocabularies | `views.view.hr_policies`, `core.menu.static_menu_link_overrides`, `taxonomy.vocabulary.keywords`, `taxonomy.vocabulary.tones` |
+| Bengali | `language.entity.bn`, `language.content_settings.node.hr_policy` |
+
+Change settings in the admin UI, then run `ddev drush config:export` and commit the YAML.
+
+### Tests
+
+| Where | What |
+|---|---|
+| [`web/modules/custom/hrflow_assistant/tests/src/Unit`](web/modules/custom/hrflow_assistant/tests/src/Unit) | PHPUnit unit tests |
+| [`tests/e2e/access.spec.ts`](tests/e2e/access.spec.ts) | Who can see and edit what |
+| [`tests/e2e/assistant.spec.ts`](tests/e2e/assistant.spec.ts) | The assistant: sources, follow-ups, Bengali, refusals, second model, CSRF, phone width |
+| [`tests/e2e/editor-tools.spec.ts`](tests/e2e/editor-tools.spec.ts) | The editor AI tools |
+| [`tests/e2e/screenshots.spec.ts`](tests/e2e/screenshots.spec.ts) | Retakes the screenshots in `docs/screenshots` (`npm run screenshots`) |
+| [`tests/e2e/helpers.ts`](tests/e2e/helpers.ts) | Log in as a demo account, ask the assistant a question |
+| [`scripts/eval-*.php`](scripts) | Retrieval and answer evaluations against the real models |
+
+### Where to look when you want to…
+
+| …change | Look at |
+|---|---|
+| How answers are built, refused or cited | `src/HrAssistant.php` (prompt in `SYSTEM_PROMPT`) |
+| Allowed models, number of sections, minimum score | `config/sync/hrflow_assistant.settings.yml` (no admin form): edit it and run `ddev drush config:import`, or use `ddev drush config:edit hrflow_assistant.settings` |
+| The chat page or its streaming | `src/Controller/HrAssistantController.php`, `js/hr-assistant.js` |
+| What goes into the vector index | `scripts/create-hr-search-index.php`, then re-index |
+| An HR policy | Edit the page in Drupal, or the Markdown in `hr-docs/` and re-import |
+| The editor's AI tools | `scripts/configure-ai-editor-tools.php`, `scripts/configure-ai-content-suggestions.php` |
+| Who can do what | `scripts/configure-roles.php` |
+| The pgvector container | `.ddev/docker-compose.pgvector.yaml` |
+
+### Not in the repository
+
+| What | Why |
+|---|---|
+| `vendor/`, `web/core/`, `web/modules/contrib/` | Installed by `ddev composer install` from `composer.lock` |
+| `web/sites/*/files/`, the database, the vectors | Site data; `scripts/setup.sh` rebuilds it |
+| `node_modules/`, `test-results/`, `playwright-report/` | Installed or generated by npm and Playwright |
